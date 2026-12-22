@@ -35,6 +35,10 @@ Source: checklist form HQP-HLF-727, version 05 of November 2026. The first versi
 
 The official checklist asks for one government ID. A second ID is optional in the app. When the buyer gives one, the app compares the two.
 
+A checker reads the paper and types its values. After a save, the panel shows only the last four characters of the ID number.
+
+<img src="images/paper-to-values.png" alt="A specimen passport beside the four values that staff type from it">
+
 ## Rules
 
 | ID | Rule | Passes when | Value | Source |
@@ -49,6 +53,10 @@ The official checklist asks for one government ID. A second ID is optional in th
 
 R6 uses the standard loan payment formula with the loan amount, the yearly rate, and the term.
 
+The panel shows the arithmetic of each rule beside its source. In this example, R6 divides a payment of P4,005.24 by an income of P28,000. The result is 14.3%, which is under the limit of 35%.
+
+<img src="images/panel-rules-and-warnings.png" alt="The panel with seven rules, their arithmetic and sources, and two open warnings">
+
 Price ceilings for R4:
 
 | Unit type | 24 to 26 square meters | 27 square meters or more |
@@ -62,6 +70,10 @@ Out of scope: the extra amount for condominiums in NCR and some cities, which de
 ## Warnings
 
 A warning compares two values and names both. A warning is a reason for a person to look. It is not a finding of fraud.
+
+To clear a warning, a checker types what they checked. The app keeps the reason, the name, and the time.
+
+<img src="images/pre-qualified.png" alt="Two cleared warnings with the reason, the name, and the time, and the pre-qualified mark">
 
 | ID | Warning | Compares | Basis |
 | --- | --- | --- | --- |

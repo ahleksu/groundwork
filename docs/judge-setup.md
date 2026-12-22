@@ -30,22 +30,61 @@ You need a site with Jira Service Management. The Groundwork agent also needs Ro
 | Danilo Ocampo | Not ready: 2 warnings | W7, W8 |
 | Rosalinda Tolentino | Ready to mark | |
 
+The setup page after the load, with one line for each buyer. Here a checker already cleared the warnings of Liza Navarro (HA-3), so her line says "Pre-qualified".
+
+<img src="images/sample-data.png" alt="The Groundwork page with the Load sample data button and a list of 13 buyers">
+
 ## Check one application as staff
 
 5. Open Liza Navarro's request. Select the Groundwork button under the request title. The panel shows each rule with its arithmetic and its source, and two warnings.
-6. You need edit permission on the request for this step and the next one. Select "Clear with a reason" on each warning and type a reason. An empty reason is refused. Then select "Mark pre-qualified". The panel shows your name and the time.
-7. Open Maria Santos's request and the Groundwork panel. On the "Typed values" tab, change the loan term to 40 and select Save. The result changes to "Not ready: 1 rule", and the mark is removed.
+
+   <img src="images/groundwork-button.png" alt="The Groundwork button under the title of the request" width="640">
+
+   <img src="images/panel-rules-and-warnings.png" alt="The panel with seven rules, their arithmetic and sources, and two open warnings">
+
+6. You need edit permission on the request for this step and the next one. Select "Clear with a reason" on each warning and type a reason. An empty reason is refused.
+
+   <img src="images/empty-reason-refused.png" alt="The dialog refuses an empty reason and says: Type a reason to clear a warning" width="480">
+
+   Then select "Mark pre-qualified". The panel shows your name and the time.
+
+   <img src="images/pre-qualified.png" alt="Two cleared warnings with the reason, the name, and the time, and the pre-qualified mark">
+
+7. Open Maria Santos's request and the Groundwork panel. On the "Typed values" tab, change the loan term to 40 and select Save. The result changes to "Not ready: 1 rule", and the mark is removed. The picture shows the same tab on Liza Navarro's request.
+
+   <img src="images/typed-values.png" alt="The Typed values tab with the buyer facts" width="640">
 
 ## See what the buyer sees
 
 8. On Jose Ramirez's request, select "View request in portal". The Groundwork panel shows what was received and "Monthly income: Please confirm it". It shows no warning.
+
+   <img src="images/buyer-view.png" alt="The portal shows three received documents and one item to fix" width="640">
+
 9. In the portal, start a new request of the type "Ask a question". The form has a "Housing loan pre-qualification" part. Fill it in and send. Open the new request as staff. The Groundwork panel shows the facts that the buyer typed. The request joins the lists after a staff member saves a value in the panel.
+
+   <img src="images/portal-form.png" alt="The Housing loan pre-qualification part of the portal form" width="640">
 
 ## Other screens
 
-- Queues, then "Groundwork applications", lists what blocks each saved application in the project.
-- Rovo chat has an agent named Groundwork. Open a request and ask "What blocks this buyer?". The agent explains results and drafts a follow-up message. It decides nothing.
-- A new file on a saved application adds the label "New document to check" in the panel and the lists. The app reads no file.
+### Queue page
+
+Open Queues, then "Groundwork applications". The page lists what blocks each saved application in the project.
+
+<img src="images/queue-page.png" alt="The queue page with 13 applications, their results, and what blocks each one">
+
+### Rovo agent
+
+Rovo chat has an agent named Groundwork. Open a request and ask "What blocks this buyer?". The agent explains results. It decides nothing.
+
+<img src="images/rovo-answer.png" alt="The agent names a failed rule and an open warning, each with its source">
+
+Ask for a follow-up message, and the agent drafts one. A person reads it and sends it.
+
+<img src="images/rovo-draft.png" alt="The agent drafts a message that asks the buyer to confirm the monthly income">
+
+### New documents
+
+A new file on a saved application adds the label "New document to check" in the panel and the lists. The app reads no file.
 
 ## Data protection
 
@@ -58,3 +97,5 @@ You need a site with Jira Service Management. The Groundwork agent also needs Ro
 - The app creates each sample request as the current user, so Jira checks that person's permissions.
 
 `docs/specimens/` holds marked specimen ID cards and income documents for Maria, Jose, and Liza. Attach them to the sample requests to show a checker reading a document and typing its values.
+
+<img src="images/paper-to-values.png" alt="A specimen passport beside the four values that staff type from it">

@@ -14,13 +14,35 @@ A buyer can afford the house and still wait, because one date is wrong or one ph
 
 ## What the app does
 
-| Screen | What it shows |
-| --- | --- |
-| ![Seven rules with their arithmetic and sources](brand/devpost/1-rules.png) | **Fixed rules check the file.** Staff type the document values. Seven rules show their arithmetic and their public source. |
-| ![Two open warnings](brand/devpost/2-warn.png) | **A warning is a reason to look.** Eight checks compare the values. A person clears each warning with a written reason. |
-| ![The buyer view in the portal](brand/devpost/3-buyer.png) | **The buyer sees what to do next.** The portal lists the items to fix. It shows no warning. |
-| ![The Rovo agent names a failed rule and an open warning](brand/devpost/4-rovo.png) | **The Rovo agent explains and drafts.** It reads the results of the fixed rules. It decides nothing and changes nothing. |
-| ![A queue page with 13 applications](brand/devpost/5-queue.png) | **The team sees every application.** One queue page lists each result and what blocks it. |
+### Fixed rules check the file
+
+Staff type the document values. Seven rules show their arithmetic and their public source. Eight checks then compare the values with each other and open a warning when two do not match.
+
+![The panel with seven rules, their arithmetic and sources, and two open warnings](docs/images/panel-rules-and-warnings.png)
+
+### A person clears each warning
+
+A warning is a reason to look. The checker must type what they checked. The reason, the name, and the time stay on the application.
+
+![Two cleared warnings with the reason, the name, and the time, and the pre-qualified mark](docs/images/pre-qualified.png)
+
+### The buyer sees what to do next
+
+The customer portal lists what was received and what to fix. It shows no warning.
+
+<img src="docs/images/buyer-view.png" alt="The portal shows three received documents and one item to fix" width="640">
+
+### The Rovo agent explains and drafts
+
+The agent reads the results of the fixed rules. It decides nothing and changes nothing.
+
+![The agent names a failed rule and an open warning, each with its source](docs/images/rovo-answer.png)
+
+### The team sees every application
+
+One queue page lists each result and what blocks it.
+
+![The queue page with 13 applications, their results, and what blocks each one](docs/images/queue-page.png)
 
 ## Atlassian products
 
@@ -38,7 +60,7 @@ The app calls no service outside Atlassian.
 2. Open Apps, then Groundwork. Choose a service project and select "Load sample data". You get 13 invented buyers.
 3. Open Liza Navarro's request. Clear her two warnings with a reason and mark her pre-qualified.
 
-[docs/judge-setup.md](docs/judge-setup.md) has every step and the expected result of each buyer. The [demo video](https://youtu.be/L7uA8ajrW78) shows the same steps in 4 minutes.
+[docs/judge-setup.md](docs/judge-setup.md) has every step with a picture, and the expected result of each buyer. The [demo video](https://youtu.be/L7uA8ajrW78) shows the same steps in 4 minutes.
 
 ## Run it from source
 
@@ -82,7 +104,7 @@ After the installation, follow [docs/judge-setup.md](docs/judge-setup.md) from t
 | `app/src/rovo.js` | The four actions of the Rovo agent |
 | `app/tests/` | 30 tests |
 | `brand/` | Logo, app icon, and pictures for Devpost and YouTube |
-| `docs/` | Setup guide, rules, data model, and sources |
+| `docs/` | Setup guide, rules, data model, sources, and screenshots |
 
 ## Documents
 
