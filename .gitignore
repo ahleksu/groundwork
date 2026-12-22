@@ -1,0 +1,10 @@
+.env
+.env.*
+.DS_Store
+node_modules/
+
+# Video files are too large for Git. The public copy is on YouTube.
+video/
+
+# Private working notes
+notes/

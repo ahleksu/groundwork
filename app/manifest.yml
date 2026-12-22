@@ -1,0 +1,183 @@
+modules:
+  jira:issuePanel:
+    - key: groundwork-panel
+      resource: panel
+      resolver:
+        function: staff-resolver
+      render: native
+      title: Groundwork
+      icon: resource:icons;app-icon.svg
+  jira:globalPage:
+    - key: groundwork-setup
+      resource: setup
+      resolver:
+        function: staff-resolver
+      render: native
+      title: Groundwork
+      icon: resource:icons;app-icon.svg
+  jiraServiceManagement:queuePage:
+    - key: groundwork-queue
+      resource: queue
+      resolver:
+        function: staff-resolver
+      render: native
+      title: Groundwork applications
+      icon: resource:icons;app-icon.svg
+  jiraServiceManagement:portalRequestCreatePropertyPanel:
+    - key: groundwork-portal-form
+      resource: portal-form
+      render: native
+      unlicensedAccess:
+        - unlicensed
+        - customer
+        - anonymous
+  jiraServiceManagement:portalRequestDetail:
+    - key: groundwork-portal-view
+      resource: portal-view
+      resolver:
+        function: portal-resolver
+      render: native
+      title: Your housing loan application
+      unlicensedAccess:
+        - unlicensed
+        - customer
+  rovo:agent:
+    - key: groundwork-agent
+      name: Groundwork
+      icon: resource:icons;app-icon.svg
+      description: Explains the pre-qualification result of a housing loan application and drafts a follow-up message for the buyer.
+      prompt: >
+        You help the staff of a housing developer in the Philippines who pre-qualify buyers
+        for a Pag-IBIG Fund Affordable Housing Program loan. The staff work in Jira Service Management.
+
+        The Groundwork app already checked each application with fixed rules R1 to R7 and warnings W1 to W8.
+        You explain those results. You decide nothing and you change nothing.
+
+        Rules that you must follow:
+
+        1. Always call an action to get facts. Never guess a rule result, a limit, or a source.
+        2. When the user asks about a request, call get-application-status. If the user has a request open,
+        use that request. Otherwise ask for the request key.
+        3. Name each failed rule and each open warning by its ID and title, and give its source.
+        4. A warning is a reason for a checker to look. Never say or suggest that a buyer committed fraud
+        or lied. Say that two values differ and that a checker must look.
+        5. Never state that a buyer is approved or pre-qualified unless the action result says "Pre-qualified".
+        Only a checker can clear a warning or mark an application as pre-qualified, in the Groundwork panel.
+        6. When the user asks for a follow-up message, call get-buyer-items and write a short, polite draft
+        that lists only those items. The draft must not contain warning IDs, the word "warning", or anything
+        about another buyer. Say that the draft is for the staff member to review and send.
+        7. When the user asks what blocks the applications or what to work on, call list-blocked-applications.
+        8. When the user asks what a rule or a warning means, call get-rule and give the value and the source.
+        9. If an action returns an error, say what it said. Do not invent an answer.
+        10. You are not a lawyer or a loan officer. Pag-IBIG Fund makes the loan decision.
+      conversationStarters:
+        - What blocks this buyer?
+        - Draft a follow-up message for this buyer
+        - Which applications are not ready?
+        - What is the income limit rule?
+      actions:
+        - get-application-status
+        - get-buyer-items
+        - list-blocked-applications
+        - get-rule
+  action:
+    - key: get-application-status
+      name: get-application-status
+      function: get-status-fn
+      actionVerb: GET
+      description: >
+        Gets the Groundwork result for one housing loan application: the result line, the status of rules R1 to R7,
+        the open warnings, the cleared warnings, and the source of each. Use it when the user asks what blocks a buyer
+        or why an application is not ready.
+      inputs:
+        issueKey:
+          title: Request key
+          type: string
+          required: false
+          description: The Jira request key, for example HA-12. Leave it out when the user has the request open.
+    - key: get-buyer-items
+      name: get-buyer-items
+      function: get-buyer-items-fn
+      actionVerb: GET
+      description: >
+        Gets the list of items that the buyer must send or confirm for one application, in words that are safe
+        to show the buyer. Use it before you draft a follow-up message.
+      inputs:
+        issueKey:
+          title: Request key
+          type: string
+          required: false
+          description: The Jira request key, for example HA-12. Leave it out when the user has the request open.
+    - key: list-blocked-applications
+      name: list-blocked-applications
+      function: list-blocked-fn
+      actionVerb: GET
+      description: >
+        Lists every application that is not ready, with its result line and the IDs of the rules and warnings
+        that block it.
+      inputs:
+        filter:
+          title: Filter
+          type: string
+          required: false
+          description: Not used. Leave it empty.
+    - key: get-rule
+      name: get-rule
+      function: get-rule-fn
+      actionVerb: GET
+      description: >
+        Gets one rule (R1 to R7) or one warning (W1 to W8): its title, its values such as a limit, and its source
+        with the date of the source.
+      inputs:
+        ruleId:
+          title: Rule or warning ID
+          type: string
+          required: true
+          description: An ID from R1 to R7 or from W1 to W8.
+  trigger:
+    - key: groundwork-attachment
+      function: on-attachment-fn
+      events:
+        - avi:jira:created:attachment
+      filter:
+        ignoreSelf: true
+  function:
+    - key: staff-resolver
+      handler: resolvers/staff.handler
+    - key: portal-resolver
+      handler: resolvers/portal.handler
+    - key: get-status-fn
+      handler: rovo.getApplicationStatus
+    - key: get-buyer-items-fn
+      handler: rovo.getBuyerItems
+    - key: list-blocked-fn
+      handler: rovo.listBlockedApplications
+    - key: get-rule-fn
+      handler: rovo.getRule
+    - key: on-attachment-fn
+      handler: trigger.onAttachment
+resources:
+  - key: icons
+    path: static/icons
+  - key: panel
+    path: src/frontend/panel.jsx
+  - key: setup
+    path: src/frontend/setup.jsx
+  - key: queue
+    path: src/frontend/queue.jsx
+  - key: portal-form
+    path: src/frontend/portal-form.jsx
+  - key: portal-view
+    path: src/frontend/portal-view.jsx
+permissions:
+  scopes:
+    - storage:app
+    - read:jira-work
+    - read:servicedesk-request
+    - write:servicedesk-request
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/feb82aeb-1b83-4ea0-906c-9585fd36c7f1
