@@ -32,9 +32,13 @@ A buyer can afford the house and still wait, because one date is wrong or one ph
 
 The app calls no service outside Atlassian.
 
-## Try it
+## Install
 
-[docs/judge-setup.md](docs/judge-setup.md) has the steps from the installation link to a pre-qualified buyer. The setup page has one button that loads 13 invented buyers.
+1. [Install Groundwork on your Jira site](https://developer.atlassian.com/console/install/feb82aeb-1b83-4ea0-906c-9585fd36c7f1?signature=AYABeCCWyijrHWToSjSmc5%2FSTSsAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBZHXEfrBrpCO0NeWISFaoYAAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDJBj%2BeYzGroVNfMA8AIBEIA7piuLlhVLGz70poJJii9skgCZES9EZ%2FQUrvSy2socfURtylcOp%2F%2BJTzaRc8%2BRrzfMV%2FknwatBfMwyKpwAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgEKVtGgUCEc9VMNSyEaXrRBAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMhCA4dkPF%2F34tM7R%2BAgEQgDuAq13afMvPDNHvD8GRy3lzKso%2FSZaAURVXo9IayHNzr%2FZrrHUVW4%2BT%2BaYGgrhsLiUosvtgeYeN7E2LPAAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAZGXDPB56mrvgLivUuIAQqMAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAyy7kA8AX52F0U9WyECARCAOwgjMyRM3VVYP3biT47L5i3yr146LdoW6%2BADOuLV7Z8yaqh0BdzVoM44kFWdJuswxp%2Bj%2BiZOBwealBHXAgAAAAAMAAAQAAAAAAAAAAAAAAAAADKk%2BBuP10BtLTLPFle9H2n%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADKnXCW7oBUFhfEexbl90z%2FTd2E4VOzQmDgkjZmOFC62l9nhLxJtmscI8CFFUveywg2hYS030vt8EdPywUmwztZCIpA%3D&product=jira). You need Jira Service Management and admin rights on the site.
+2. Open Apps, then Groundwork. Choose a service project and select "Load sample data". You get 13 invented buyers.
+3. Open Liza Navarro's request. Clear her two warnings with a reason and mark her pre-qualified.
+
+[docs/judge-setup.md](docs/judge-setup.md) has every step and the expected result of each buyer. The [demo video](https://youtu.be/L7uA8ajrW78) shows the same steps in 4 minutes.
 
 ## Run it from source
 
